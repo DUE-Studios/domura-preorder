@@ -3,6 +3,7 @@ import { drizzle } from "drizzle-orm/node-postgres";
 import { migrate } from "drizzle-orm/node-postgres/migrator";
 import { Pool } from "pg";
 import bcrypt from "bcryptjs";
+import { randomBytes } from "node:crypto";
 import { count } from "drizzle-orm";
 import * as schema from "../src/db/schema";
 import { PROVINCES, defaultRateFor } from "../src/lib/provinces";
@@ -20,7 +21,13 @@ async function main() {
   await migrate(db, { migrationsFolder: "./drizzle" });
   console.log("[migrate] skema terbaru sudah diterapkan.");
 
-  // Owner pertama dari env.
+  // Kunci sesi login, dibuat sekali dan disimpan di database.
+  await db
+    .insert(schema.settings)
+    .values({ key: "authSecret", value: randomBytes(48).toString("base64url") })
+    .onConflictDoNothing();
+
+  // Owner pertama dari env (opsional; tanpa env, owner dibuat lewat /admin/setup).
   const [{ n: adminCount }] = await db.select({ n: count() }).from(schema.admins);
   const email = process.env.ADMIN_EMAIL?.trim().toLowerCase();
   const password = process.env.ADMIN_PASSWORD;

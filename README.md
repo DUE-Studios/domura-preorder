@@ -34,19 +34,21 @@ Next.js 16 (App Router, Server Actions) · TypeScript · Tailwind CSS 4 · Drizz
 
 ```sh
 npm install
-cp .env.example .env.local   # isi DATABASE_URL, AUTH_SECRET, ADMIN_EMAIL, ADMIN_PASSWORD
-npm run db:migrate            # buat tabel + akun owner + katalog contoh
+cp .env.example .env.local   # isi DATABASE_URL
+npm run db:migrate            # buat tabel, kunci sesi, katalog contoh
 npm run dev
 ```
 
-Buka http://localhost:3000 dan http://localhost:3000/admin. Toko baru bisa menerima pesanan setelah nomor WA admin dan minimal satu rekening diisi di **Admin → Pengaturan**.
+Buka http://localhost:3000. Buka http://localhost:3000/admin untuk membuat akun Owner pertama (halaman setup hanya muncul selama belum ada admin). Toko baru bisa menerima pesanan setelah nomor WA admin dan minimal satu rekening diisi di **Admin → Pengaturan**.
 
 ## Deploy (Vercel)
 
 1. Import repo ini ke Vercel, **Production Branch: `main`**.
 2. Storage → hubungkan **Neon (Postgres)** dan **Blob** (public) ke project.
-3. Environment variables: `AUTH_SECRET`, `ADMIN_EMAIL`, `ADMIN_PASSWORD` (opsional `NEXT_PUBLIC_SITE_URL`, `CRON_SECRET`).
-4. Deploy. Perintah `build` menjalankan migrasi database lebih dulu (`tsx scripts/migrate.ts && next build`).
+3. Deploy ulang. Perintah `build` menjalankan migrasi database lebih dulu (`tsx scripts/migrate.ts && next build`), termasuk membuat kunci sesi acak di database.
+4. Buka `/admin` dan langsung buat akun Owner lewat halaman setup.
+
+Env opsional: `AUTH_SECRET` (menggantikan kunci di database), `ADMIN_EMAIL` + `ADMIN_PASSWORD` (membuat Owner otomatis), `NEXT_PUBLIC_SITE_URL`, `CRON_SECRET`.
 
 ## Branch
 

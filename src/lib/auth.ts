@@ -10,15 +10,29 @@ import { db, schema } from "@/db";
 const CUSTOMER_COOKIE = "dm_session";
 const ADMIN_COOKIE = "dm_admin";
 
-function secretKey() {
-  const secret = process.env.AUTH_SECRET;
-  if (!secret || secret.length < 32) {
-    if (process.env.NODE_ENV === "production") {
-      throw new Error("AUTH_SECRET belum diatur (minimal 32 karakter).");
-    }
-    return new TextEncoder().encode("dev-only-secret-dev-only-secret-dev-only");
+let cachedSecret: Uint8Array | null = null;
+
+/**
+ * Kunci penandatangan sesi: AUTH_SECRET dari env bila ada, selain itu kunci acak
+ * yang dibuat sekali saat migrasi dan disimpan di database (settings.authSecret).
+ */
+async function secretKey() {
+  if (cachedSecret) return cachedSecret;
+  const env = process.env.AUTH_SECRET;
+  if (env && env.length >= 32) {
+    cachedSecret = new TextEncoder().encode(env);
+    return cachedSecret;
   }
-  return new TextEncoder().encode(secret);
+  const [row] = await db.select().from(schema.settings).where(eq(schema.settings.key, "authSecret"));
+  const stored = row && typeof row.value === "string" ? row.value : null;
+  if (stored && stored.length >= 32) {
+    cachedSecret = new TextEncoder().encode(stored);
+    return cachedSecret;
+  }
+  if (process.env.NODE_ENV === "production") {
+    throw new Error("Kunci sesi belum ada. Jalankan migrasi database (npm run db:migrate).");
+  }
+  return new TextEncoder().encode("dev-only-secret-dev-only-secret-dev-only");
 }
 
 type SessionPayload = { sub: string; kind: "customer" | "admin" };
@@ -29,13 +43,13 @@ async function sign(payload: SessionPayload, days: number) {
     .setSubject(payload.sub)
     .setIssuedAt()
     .setExpirationTime(`${days}d`)
-    .sign(secretKey());
+    .sign(await secretKey());
 }
 
 async function verify(token: string | undefined, kind: SessionPayload["kind"]) {
   if (!token) return null;
   try {
-    const { payload } = await jwtVerify(token, secretKey(), { algorithms: ["HS256"] });
+    const { payload } = await jwtVerify(token, await secretKey(), { algorithms: ["HS256"] });
     if (payload.kind !== kind || !payload.sub) return null;
     const id = Number(payload.sub);
     return Number.isInteger(id) ? id : null;

@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
+import { count } from "drizzle-orm";
+import { db, schema } from "@/db";
 import { getAdmin } from "@/lib/auth";
 import { getSettings } from "@/lib/settings";
 import { AdminLoginForm } from "./form";
@@ -8,6 +10,8 @@ export const metadata: Metadata = { title: "Masuk admin", robots: { index: false
 
 export default async function AdminLoginPage() {
   if (await getAdmin()) redirect("/admin");
+  const [{ n }] = await db.select({ n: count() }).from(schema.admins);
+  if (n === 0) redirect("/admin/setup");
   const s = await getSettings();
   return (
     <div className="grid min-h-dvh place-items-center bg-cream-100 px-4 py-10">
