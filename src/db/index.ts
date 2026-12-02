@@ -9,7 +9,8 @@ const globalForDb = globalThis as unknown as { __domuraPool?: Pool };
 
 function createPool() {
   if (!connectionString) {
-    throw new Error("DATABASE_URL belum diatur.");
+    // Tidak dilempar saat import agar build tetap jalan; query akan gagal sampai DATABASE_URL diatur.
+    console.warn("[db] DATABASE_URL belum diatur.");
   }
   return new Pool({
     connectionString,
