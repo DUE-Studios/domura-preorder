@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="kaos-panen"><title>kaos-panen</title><rect width="400" height="400" fill="#F7D7A8"/><path d="M0 312 C90 292 200 300 260 306 C320 312 360 300 400 302 V400 H0 Z" fill="#4A2C1A" opacity=".06"/><ellipse cx="200" cy="330" rx="120" ry="14" fill="#4A2C1A" opacity=".12"/>
+<path d="M150 96 L104 116 L70 176 L112 196 L128 166 V322 H272 V166 L288 196 L330 176 L296 116 L250 96 C240 120 160 120 150 96 Z" fill="#FFF6E5" stroke="#4A2C1A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M150 96 C160 116 240 116 250 96" fill="none" stroke="#4A2C1A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(200 236)">
+<circle cx="0" cy="-22" r="30" fill="#FCE3B5"/>
+<path d="M-44 10 C-24 -14 -4 -8 6 2 C16 -10 32 -14 44 10 Z" fill="#EFA453" stroke="#4A2C1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-46 10 H46" stroke="#4A2C1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="0" y="40" text-anchor="middle" font-family="'Fredoka Variable', Fredoka, 'Trebuchet MS', sans-serif" font-weight="600" font-size="20" fill="#4A2C1A">panen raya</text>
+</g>
+</svg>

@@ -1,36 +1,66 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Domura — Pre-order
 
-## Getting Started
+Website pre-order (PO) berbasis batch untuk Domura: katalog, keranjang, checkout tanpa wajib login, halaman pembayaran transfer bank dengan kode unik, konfirmasi bukti bayar lewat WhatsApp, lacak pesanan, dan dashboard admin.
 
-First, run the development server:
+Dibangun dari PRD *Website Pre-Order Online*.
 
-```bash
+## Fitur
+
+**Pembeli**
+- Katalog per batch PO dengan countdown tutup PO, kalender tutup/estimasi kirim, filter kategori.
+- Detail produk: varian, sisa kuota, batas beli per pembeli.
+- Keranjang (tersimpan di browser), satu pesanan = satu batch.
+- Checkout sebagai tamu (nama, nomor WA, alamat) atau dengan akun (alamat tersimpan).
+- Ongkir otomatis: berat dibulatkan per kg × tarif provinsi tujuan (diatur admin).
+- Halaman pembayaran: total + kode unik 3 digit, salin nominal, pilihan rekening, batas waktu bayar.
+- Tombol **Kirim bukti bayar via WhatsApp** (`wa.me`) dengan detail pesanan terisi otomatis.
+- Lacak pesanan dengan kode + nomor WA; akun opsional dengan riwayat dan buku alamat.
+
+**Admin** (`/admin`)
+- Ringkasan status, daftar pesanan menunggu verifikasi.
+- Pesanan: cari berdasarkan kode/nama/WA/**nominal transfer**, tandai lunas, bukti tidak valid, proses, input resi, selesai, batal; template chat WA ke pembeli; riwayat status; export CSV.
+- Batch: jadwal buka/tutup otomatis, tutup sekarang, rekap qty per varian untuk supplier (CSV).
+- Produk: foto (Vercel Blob), varian, harga, berat, kuota.
+- Pengaturan (Owner): nomor WA admin, rekening, batas bayar, rentang kode unik, template WA, tarif ongkir per provinsi.
+- Staf: peran Owner/Staf.
+
+Pesanan yang lewat batas bayar otomatis kedaluwarsa dan kuotanya dilepas (dicek setiap halaman terkait dibuka, plus Vercel Cron harian).
+
+## Stack
+
+Next.js 16 (App Router, Server Actions) · TypeScript · Tailwind CSS 4 · Drizzle ORM + Postgres (Neon) · Vercel Blob.
+
+## Menjalankan lokal
+
+```sh
+npm install
+cp .env.example .env.local   # isi DATABASE_URL, AUTH_SECRET, ADMIN_EMAIL, ADMIN_PASSWORD
+npm run db:migrate            # buat tabel + akun owner + katalog contoh
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Buka http://localhost:3000 dan http://localhost:3000/admin. Toko baru bisa menerima pesanan setelah nomor WA admin dan minimal satu rekening diisi di **Admin → Pengaturan**.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Deploy (Vercel)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Import repo ini ke Vercel, **Production Branch: `main`**.
+2. Storage → hubungkan **Neon (Postgres)** dan **Blob** (public) ke project.
+3. Environment variables: `AUTH_SECRET`, `ADMIN_EMAIL`, `ADMIN_PASSWORD` (opsional `NEXT_PUBLIC_SITE_URL`, `CRON_SECRET`).
+4. Deploy. Perintah `build` menjalankan migrasi database lebih dulu (`tsx scripts/migrate.ts && next build`).
 
-## Learn More
+## Branch
 
-To learn more about Next.js, take a look at the following resources:
+- `main` — produksi (dideploy Vercel).
+- `dev` — pengembangan; merge ke `main` untuk rilis.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Skrip
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Perintah | Fungsi |
+| --- | --- |
+| `npm run dev` | Server pengembangan |
+| `npm run build` | Migrasi DB + build produksi |
+| `npm run db:generate` | Buat file migrasi baru setelah mengubah `src/db/schema.ts` |
+| `npm run db:migrate` | Terapkan migrasi + seed awal |
+| `npm run lint` / `npm run typecheck` | Pemeriksaan kode |
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Ilustrasi di `public/illustrations` dibuat oleh `tools/illustrations.py`.

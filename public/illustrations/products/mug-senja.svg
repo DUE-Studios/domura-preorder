@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="mug-senja"><title>mug-senja</title><rect width="400" height="400" fill="#FCEBCB"/><path d="M0 312 C90 292 200 300 260 306 C320 312 360 300 400 302 V400 H0 Z" fill="#4A2C1A" opacity=".06"/><ellipse cx="200" cy="330" rx="120" ry="14" fill="#4A2C1A" opacity=".12"/>
+<path d="M262 170 C318 170 318 262 258 262" fill="none" stroke="#4A2C1A" stroke-width="18" stroke-linecap="round"/>
+<path d="M262 170 C318 170 318 262 258 262" fill="none" stroke="#E58B3A" stroke-width="11" stroke-linecap="round"/>
+<path d="M120 128 H272 V292 C272 316 252 328 228 328 H164 C140 328 120 316 120 292 Z" fill="#E58B3A" stroke="#4A2C1A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M120 204 C160 186 200 224 272 196 V292 C272 316 252 328 228 328 H164 C140 328 120 316 120 292 Z" fill="#D06F2C"/>
+<path d="M120 204 C160 186 200 224 272 196" fill="none" stroke="#4A2C1A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="196" cy="128" rx="76" ry="14" fill="#7A4526" stroke="#4A2C1A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="168" cy="164" r="16" fill="#FCE3B5"/>
+<path d="M150 92 c-10 -14 10 -22 0 -38 M196 96 c-10 -14 10 -22 0 -38 M242 92 c-10 -14 10 -22 0 -38" fill="none" stroke="#4A2C1A" stroke-width="3" stroke-linecap="round" opacity=".5"/>
+<path d="M120 128 H272 V292 C272 316 252 328 228 328 H164 C140 328 120 316 120 292 Z" fill="none" stroke="#4A2C1A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
