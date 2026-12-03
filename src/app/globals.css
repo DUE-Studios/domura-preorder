@@ -273,3 +273,9 @@
   font-weight: 500;
   box-shadow: var(--shadow-soft);
 }
+
+/* Zalando Sans' tabular figures use a monospaced, slab-like digit set that
+   clashes with the rest of the type. Keep lining figures instead. */
+.tabular-nums {
+  font-variant-numeric: lining-nums;
+}
