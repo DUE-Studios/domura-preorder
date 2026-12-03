@@ -91,7 +91,7 @@ export default async function AdminOrderPage({ params }: PageProps<"/admin/pesan
             <ul className="divide-y-2 divide-line/60">
               {items.map((it) => (
                 <li key={it.id} className="flex items-center gap-3 px-5 py-3">
-                  <ProductImage src={it.image} alt="" sizes="48px" className="h-12 w-12 flex-none rounded-xl border-2 border-ink-900 bg-peach-200" />
+                  <ProductImage src={it.image} alt="" sizes="48px" className="h-12 w-12 flex-none rounded-xl border border-line bg-peach-200" />
                   <div className="mr-auto text-sm">
                     <p className="font-extrabold">{it.productName}</p>
                     <p className="font-semibold text-ink-500">{it.variantName}</p>

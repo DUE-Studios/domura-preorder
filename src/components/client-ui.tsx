@@ -97,11 +97,11 @@ export function Countdown({
           key={u.l}
           className={cx(
             "flex w-14 flex-col items-center rounded-xl py-1.5 leading-tight",
-            i === 0 ? "bg-orange-500 text-cream-50" : "bg-khaki-300 text-ink-900",
+            i === 0 ? "bg-orange-500 text-white" : "bg-cream-200 text-ink-900",
           )}
         >
-          <span className="font-display text-lg font-semibold tabular-nums">{String(u.v).padStart(2, "0")}</span>
-          <span className="text-[0.68rem] font-bold opacity-80">{u.l}</span>
+          <span className="text-xl font-semibold tabular-nums">{String(u.v).padStart(2, "0")}</span>
+          <span className="text-[0.72rem] font-medium opacity-80">{u.l}</span>
         </div>
       ))}
     </div>
@@ -121,7 +121,7 @@ export function QtyStepper({
 }) {
   const btn = size === "sm" ? "h-8 w-8" : "h-11 w-11";
   return (
-    <div className="inline-flex items-center rounded-full border-2 border-ink-900 bg-cream-50">
+    <div className="inline-flex items-center rounded-full bg-cream-200">
       <button
         type="button"
         className={cx(btn, "grid place-items-center rounded-full text-xl font-bold hover:bg-cream-200 disabled:opacity-40")}

@@ -36,9 +36,9 @@ export default async function ProductsPage({ searchParams }: PageProps<"/admin/p
         </Link>
       </div>
       <nav className="hide-scrollbar mt-4 flex gap-1.5 overflow-x-auto pb-1">
-        <Link href="/admin/produk" className={cx("flex-none rounded-xl border-2 px-3.5 py-1.5 text-sm font-bold", !batchFilter ? "border-ink-900 bg-orange-400" : "border-transparent bg-cream-200")}>Semua</Link>
+        <Link href="/admin/produk" className={cx("flex-none rounded-xl border-2 px-3.5 py-1.5 text-sm font-bold", !batchFilter ? "border-line bg-orange-400" : "border-transparent bg-cream-200")}>Semua</Link>
         {batches.map((b) => (
-          <Link key={b.id} href={`/admin/produk?batch=${b.id}`} className={cx("flex-none rounded-xl border-2 px-3.5 py-1.5 text-sm font-bold", batchFilter === b.id ? "border-ink-900 bg-orange-400" : "border-transparent bg-cream-200")}>
+          <Link key={b.id} href={`/admin/produk?batch=${b.id}`} className={cx("flex-none rounded-xl border-2 px-3.5 py-1.5 text-sm font-bold", batchFilter === b.id ? "border-line bg-orange-400" : "border-transparent bg-cream-200")}>
             {b.name}
           </Link>
         ))}
@@ -51,7 +51,7 @@ export default async function ProductsPage({ searchParams }: PageProps<"/admin/p
           const quota = vs.some((v) => v.quota === null) ? null : vs.reduce((s, v) => s + (v.quota ?? 0), 0);
           return (
             <Link key={p.id} href={`/admin/produk/${p.id}`} className={cx("card flex gap-4 p-4 transition hover:-translate-y-0.5", !p.isActive && "opacity-60")}>
-              <ProductImage src={p.images[0]} alt="" sizes="80px" className="h-20 w-20 flex-none rounded-2xl border-2 border-ink-900 bg-peach-200" />
+              <ProductImage src={p.images[0]} alt="" sizes="80px" className="h-20 w-20 flex-none rounded-2xl border border-line bg-peach-200" />
               <div className="min-w-0 text-sm">
                 <p className="truncate font-display text-base font-semibold">{p.name}</p>
                 <p className="font-semibold text-ink-500">{batchName ?? "Tanpa batch"}{p.isActive ? "" : " · nonaktif"}</p>

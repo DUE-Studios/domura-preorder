@@ -176,7 +176,7 @@ export function ProductEditor({
           <ul className="mt-4 grid grid-cols-3 gap-3 sm:grid-cols-4 lg:grid-cols-6">
             {images.map((src, i) => (
               <li key={src} className="relative">
-                <ProductImage src={src} alt={`Foto ${i + 1}`} sizes="160px" className="aspect-square rounded-2xl border-2 border-ink-900 bg-peach-200" />
+                <ProductImage src={src} alt={`Foto ${i + 1}`} sizes="160px" className="aspect-square rounded-2xl border border-line bg-peach-200" />
                 {i === 0 ? <span className="chip absolute left-1.5 top-1.5 bg-cream-50 text-[0.65rem]">Sampul</span> : null}
                 <div className="mt-1.5 flex justify-center gap-1">
                   <button type="button" className="grid h-8 w-8 place-items-center rounded-lg hover:bg-cream-200 disabled:opacity-30" onClick={() => move(i, -1)} disabled={i === 0} aria-label="Geser kiri"><ArrowUp size={15} className="-rotate-90" /></button>
@@ -249,7 +249,7 @@ export function ProductEditor({
         </div>
       </section>
 
-      <div className="sticky bottom-3 z-10 flex flex-wrap items-center gap-3 rounded-2xl border-2 border-ink-900 bg-cream-50 p-3 shadow-[0_3px_0_0_#4a2c1a]">
+      <div className="sticky bottom-3 z-10 flex flex-wrap items-center gap-3 rounded-2xl border border-line bg-cream-50 p-3 shadow-soft">
         <PendingButton pending={pending || uploading} pendingText="Menyimpan…">
           {initial.id ? "Simpan produk" : "Buat produk"}
         </PendingButton>

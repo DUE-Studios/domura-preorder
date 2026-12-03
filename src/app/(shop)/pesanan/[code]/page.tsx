@@ -10,7 +10,7 @@ import { buyerConfirmationLink } from "@/lib/wa";
 import { formatDate, formatDateTime, rupiah, displayPhone } from "@/lib/format";
 import { PAID_STATUSES } from "@/lib/status";
 import type { OrderStatus } from "@/db/schema";
-import { EmptyState, Notice, ProductImage, StatusPill, cx, Doodle } from "@/components/ui";
+import { DomuSays, EmptyState, Notice, ProductImage, StatusPill, cx } from "@/components/ui";
 import { CopyButton, Countdown } from "@/components/client-ui";
 import { PaymentPanel } from "./payment-panel";
 import { CancelOrder } from "./cancel-order";
@@ -109,7 +109,6 @@ export default async function OrderPage({ params, searchParams }: PageProps<"/pe
 
   return (
     <div className="relative mx-auto max-w-5xl px-4 pb-16 pt-6 sm:px-6">
-      <Doodle name="sparkle" className="absolute right-4 top-4 w-9" />
       <p className="text-sm font-bold text-ink-500">Pesanan</p>
       <div className="flex flex-wrap items-center gap-3">
         <h1 className="font-display text-[1.9rem] font-semibold tracking-tight">{order.code}</h1>
@@ -134,22 +133,26 @@ export default async function OrderPage({ params, searchParams }: PageProps<"/pe
       <div className="mt-6 grid gap-6 lg:grid-cols-[1fr_360px] lg:items-start">
         <div className="space-y-6">
           {awaitingMoney ? (
-            <section className="overflow-hidden rounded-[2rem] border-2 border-ink-900 bg-cream-50 shadow-[0_5px_0_0_#4a2c1a]">
-              <div className="bg-gradient-to-b from-peach-200 to-sand-300 px-5 pb-6 pt-5 sm:px-7">
-                <p className="text-sm font-extrabold uppercase tracking-wider text-ink-700">Total bayar</p>
+            <div>
+            <DomuSays pose={order.status === "pending_payment" ? "camera" : "cheering"} className="relative z-0 -mb-10">
+              {order.status === "pending_payment" ? "Habis transfer, screenshot buktinya ya!" : "Makasih! Admin lagi cek transfermu."}
+            </DomuSays>
+            <section className="relative z-10 overflow-hidden rounded-[1.875rem] bg-cream-50 shadow-soft">
+              <div className="bg-orange-500 px-5 pb-6 pt-5 text-white sm:px-7">
+                <p className="text-sm text-white/85">Total bayar</p>
                 <div className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-3">
                   <p className="font-display text-[2.5rem] font-semibold leading-none tabular-nums sm:text-5xl">
                     Rp{head}
-                    <span className="rounded-lg bg-orange-500 px-1 text-cream-50">{tail}</span>
+                    <span className="rounded-lg bg-white px-1.5 text-rust-600">{tail}</span>
                   </p>
                   <CopyButton value={String(order.total)} label="Salin nominal" />
                 </div>
-                <p className="mt-3 text-sm font-bold text-ink-700">
+                <p className="mt-3 text-sm text-white/85">
                   Transfer tepat sampai 3 digit terakhir supaya pesananmu langsung ketemu.
                 </p>
                 {order.status === "pending_payment" ? (
                   <div className="mt-4">
-                    <p className="mb-2 text-xs font-extrabold uppercase tracking-wider text-ink-700">Sisa waktu bayar</p>
+                    <p className="mb-2 text-sm text-white/85">Sisa waktu bayar</p>
                     <Countdown to={order.paymentDeadline.toISOString()} expiredText="Waktu bayar habis — muat ulang halaman" />
                   </div>
                 ) : (
@@ -167,6 +170,7 @@ export default async function OrderPage({ params, searchParams }: PageProps<"/pe
                 waLinks={waLinks}
               />
             </section>
+            </div>
           ) : null}
 
           <section className="card p-5 sm:p-7">
@@ -214,7 +218,7 @@ export default async function OrderPage({ params, searchParams }: PageProps<"/pe
             <ul className="space-y-3 px-5 py-4">
               {items.map((it) => (
                 <li key={it.id} className="flex gap-3">
-                  <ProductImage src={it.image} alt="" sizes="56px" className="h-14 w-14 flex-none rounded-xl border-2 border-ink-900 bg-peach-200" />
+                  <ProductImage src={it.image} alt="" sizes="56px" className="h-14 w-14 flex-none rounded-xl border border-line bg-peach-200" />
                   <div className="min-w-0 flex-1 text-sm">
                     <p className="font-extrabold">{it.productName}</p>
                     <p className="font-semibold text-ink-500">

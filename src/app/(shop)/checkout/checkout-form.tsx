@@ -268,13 +268,13 @@ export function CheckoutForm(props: Props) {
                   key={a.id}
                   className={cx(
                     "flex cursor-pointer gap-3 rounded-2xl border-2 p-3",
-                    addrId === a.id ? "border-ink-900 bg-cream-200" : "border-line",
+                    addrId === a.id ? "border-line bg-cream-200" : "border-line",
                   )}
                 >
                   <input
                     type="radio"
                     name="addr"
-                    className="mt-1 accent-[#e58b3a]"
+                    className="mt-1 accent-[#d84b33]"
                     checked={addrId === a.id}
                     onChange={() => {
                       setAddrId(a.id);
@@ -294,13 +294,13 @@ export function CheckoutForm(props: Props) {
               <label
                 className={cx(
                   "flex cursor-pointer items-center gap-3 rounded-2xl border-2 p-3 font-bold",
-                  addrId === "new" ? "border-ink-900 bg-cream-200" : "border-line",
+                  addrId === "new" ? "border-line bg-cream-200" : "border-line",
                 )}
               >
                 <input
                   type="radio"
                   name="addr"
-                  className="accent-[#e58b3a]"
+                  className="accent-[#d84b33]"
                   checked={addrId === "new"}
                   onChange={() => {
                     setAddrId("new");
@@ -375,7 +375,7 @@ export function CheckoutForm(props: Props) {
         <ul className="max-h-72 space-y-3 overflow-y-auto px-5 py-4">
           {lines.map((l) => (
             <li key={l.variantId} className="flex gap-3">
-              <ProductImage src={l.image} alt="" sizes="56px" className="h-14 w-14 flex-none rounded-xl border-2 border-ink-900 bg-peach-200" />
+              <ProductImage src={l.image} alt="" sizes="56px" className="h-14 w-14 flex-none rounded-xl border border-line bg-peach-200" />
               <div className="min-w-0 flex-1 text-sm">
                 <p className="truncate font-extrabold">{l.productName}</p>
                 <p className="font-semibold text-ink-500">

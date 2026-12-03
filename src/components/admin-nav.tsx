@@ -33,14 +33,14 @@ function NavList({ isOwner, badge, onNavigate }: { isOwner: boolean; badge: numb
               href={it.href}
               onClick={onNavigate}
               className={cx(
-                "flex items-center gap-3 rounded-xl px-3 py-2.5 font-display font-semibold transition",
-                active ? "border-2 border-ink-900 bg-orange-400 shadow-[0_2px_0_0_#4a2c1a]" : "border-2 border-transparent hover:bg-cream-200",
+                "flex items-center gap-3 rounded-full px-4 py-2.5 font-medium transition",
+                active ? "bg-nav text-cream-50" : "hover:bg-cream-200",
               )}
             >
-              <Icon size={19} strokeWidth={2.3} />
+              <Icon size={19} strokeWidth={1.75} />
               <span className="mr-auto">{it.label}</span>
               {it.href === "/admin/pesanan" && badge > 0 ? (
-                <span className="grid min-w-6 place-items-center rounded-full bg-ink-900 px-1.5 text-xs font-extrabold text-cream-50">{badge}</span>
+                <span className="grid min-w-6 place-items-center rounded-full bg-orange-500 px-1.5 text-xs font-semibold text-white">{badge}</span>
               ) : null}
             </Link>
           </li>
@@ -61,7 +61,7 @@ export function AdminSidebar({ isOwner, badge, footer, brand }: { isOwner: boole
         </button>
         <span className="font-display text-lg font-semibold">Admin {brand}</span>
         {badge > 0 ? (
-          <Link href="/admin/pesanan?status=awaiting_verification" className="chip ml-auto bg-orange-400">
+          <Link href="/admin/pesanan?status=awaiting_verification" className="chip ml-auto bg-orange-400 text-rust-600">
             {badge} perlu dicek
           </Link>
         ) : null}
@@ -84,8 +84,9 @@ export function AdminSidebar({ isOwner, badge, footer, brand }: { isOwner: boole
       {/* Desktop sidebar */}
       <nav className="sticky top-0 hidden h-dvh w-64 flex-none flex-col border-r-2 border-line bg-cream-50 p-4 lg:flex">
         <div className="mb-6 flex items-center gap-2 px-1">
-          <span className="grid h-9 w-9 place-items-center rounded-xl border-2 border-ink-900 bg-orange-400 font-display text-lg font-bold">{brand.slice(0, 1)}</span>
-          <span className="font-display text-xl font-semibold">Admin</span>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/domu/domura-avatar.svg" alt="" className="h-9 w-9" />
+          <span className="text-xl font-semibold">Admin {brand}</span>
         </div>
         <NavList isOwner={isOwner} badge={badge} />
         <div className="mt-auto">{footer}</div>

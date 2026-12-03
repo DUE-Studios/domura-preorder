@@ -5,7 +5,7 @@ import { db, schema } from "@/db";
 import { expireOverdueOrders } from "@/lib/orders";
 import { normalizePhone, formatDate, formatDateTime, rupiah } from "@/lib/format";
 import { orderPath } from "@/lib/site-url";
-import { Notice, StatusPill, Doodle } from "@/components/ui";
+import { DomuSays, Notice, StatusPill } from "@/components/ui";
 import { CopyButton } from "@/components/client-ui";
 
 export const metadata: Metadata = { title: "Lacak pesanan" };
@@ -42,11 +42,11 @@ export default async function TrackPage({ searchParams }: PageProps<"/lacak">) {
 
   return (
     <div className="relative mx-auto max-w-xl px-4 pb-16 pt-8 sm:px-6">
-      <Doodle name="cloud" className="absolute -top-1 right-2 w-24" />
       <h1 className="text-[2rem] font-semibold">Lacak pesanan</h1>
       <p className="mt-1 font-semibold text-ink-500">Kode pesanan ada di pesan WhatsApp-mu, formatnya seperti PO-2612-ABCDE.</p>
 
-      <form className="card mt-6 space-y-4 p-5 sm:p-6" method="get">
+      <DomuSays pose="thinking" className="relative z-0 -mb-9 mt-4">Masukkan kode pesanan dan nomor WA yang dipakai saat checkout.</DomuSays>
+      <form className="card relative z-10 space-y-4 p-5 sm:p-6" method="get">
         <div>
           <label htmlFor="kode" className="field-label">Kode pesanan</label>
           <input id="kode" name="kode" defaultValue={kode} className="field uppercase" placeholder="PO-2612-ABCDE" autoCapitalize="characters" required />

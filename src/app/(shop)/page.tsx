@@ -6,8 +6,7 @@ import { formatDate } from "@/lib/format";
 import { ProductCard } from "@/components/product-card";
 import { CalendarCard } from "@/components/calendar-card";
 import { Countdown } from "@/components/client-ui";
-import { HeroArt } from "@/components/hero-art";
-import { Doodle, EmptyState, cx } from "@/components/ui";
+import { Domu, DomuSays, EmptyState, cx } from "@/components/ui";
 
 export default async function HomePage({ searchParams }: PageProps<"/">) {
   const sp = await searchParams;
@@ -22,49 +21,58 @@ export default async function HomePage({ searchParams }: PageProps<"/">) {
 
   return (
     <div className="relative">
-      <Doodle name="cloud" className="absolute left-2 top-6 hidden w-28 opacity-80 md:block" />
-      <Doodle name="sparkle" className="absolute right-6 top-10 w-10 md:right-16" />
 
-      {/* Hero */}
-      <section className="mx-auto max-w-6xl px-4 pt-5 sm:px-6 sm:pt-8">
-        <div className="relative overflow-hidden rounded-[2.2rem] border-2 border-ink-900 bg-gradient-to-b from-peach-200 via-sand-300 to-orange-400 shadow-[0_5px_0_0_#4a2c1a]">
-          <div className="grid items-end gap-2 md:grid-cols-[1.05fr_1fr]">
-            <div className="relative z-10 px-6 pb-2 pt-7 sm:px-10 sm:pt-12 md:pb-12">
+      {/* Hero: Domu + bubble over the batch card, as on the Domura home header */}
+      <section className="mx-auto max-w-6xl px-4 pt-4 sm:px-6 sm:pt-6">
+        <DomuSays pose="waving" className="relative z-0 -mb-10">
+          {featured
+            ? featured.phase === "open"
+              ? "PO lagi buka! Pesan sebelum kuotanya habis, ya."
+              : "Batch baru segera dibuka. Siap-siap!"
+            : "Batch berikutnya lagi disiapkan."}
+        </DomuSays>
+        <div className="relative z-10 overflow-hidden rounded-[1.875rem] bg-cream-50 shadow-soft">
+          <div className="grid items-center gap-2 md:grid-cols-[1.15fr_1fr]">
+            <div className="px-6 pb-7 pt-6 sm:px-10 sm:py-10">
               {featured ? (
                 <>
-                  <span className="chip border-2 border-ink-900 bg-cream-50">
+                  <span className={cx("chip", featured.phase === "open" ? "bg-orange-400 text-rust-600" : "bg-cream-200 text-ink-700")}>
                     {featured.phase === "open" ? "Pre-order dibuka" : "Segera dibuka"}
                   </span>
-                  <h1 className="mt-4 text-[2.15rem] font-semibold leading-[1.05] sm:text-5xl">
+                  <h1 className="mt-3 text-[2rem] font-semibold leading-[1.1] sm:text-5xl">
                     {featured.name}
                   </h1>
-                  <p className="mt-3 max-w-md text-[1.02rem] font-semibold text-ink-700">
+                  <p className="mt-3 max-w-md text-[1.02rem] text-ink-700">
                     {featured.phase === "open"
                       ? `Pesan sebelum ${formatDate(featured.closeAt, { hour: "2-digit", minute: "2-digit", hour12: false })} WIB. Barang dikirim mulai ${formatDate(featured.shipEstimate)}.`
                       : `Dibuka ${formatDate(featured.openAt, { hour: "2-digit", minute: "2-digit", hour12: false })} WIB.`}
                   </p>
                   <div className="mt-5">
-                    <p className="mb-2 text-xs font-extrabold uppercase tracking-wider text-ink-700">
+                    <p className="mb-2 text-sm text-ink-500">
                       {featured.phase === "open" ? "PO ditutup dalam" : "Dibuka dalam"}
                     </p>
                     <Countdown to={(featured.phase === "open" ? featured.closeAt : featured.openAt).toISOString()} />
                   </div>
-                  <a href="#katalog" className="btn btn-cream mt-6 w-full sm:w-auto">
-                    Lihat barang PO <ArrowDown size={18} strokeWidth={2.6} />
+                  <a href="#katalog" className="btn btn-primary mt-6 w-full sm:w-auto">
+                    Lihat barang PO <ArrowDown size={18} strokeWidth={2.2} />
                   </a>
                 </>
               ) : (
                 <>
-                  <span className="chip border-2 border-ink-900 bg-cream-50">Belum ada batch</span>
-                  <h1 className="mt-4 text-[2.15rem] font-semibold leading-[1.05] sm:text-5xl">{settings.storeName}</h1>
-                  <p className="mt-3 max-w-md font-semibold text-ink-700">{settings.tagline}</p>
-                  <p className="mt-3 max-w-md font-semibold text-ink-700">
+                  <span className="chip bg-cream-200 text-ink-700">Belum ada batch</span>
+                  <h1 className="mt-3 text-[2rem] font-semibold leading-[1.1] sm:text-5xl">{settings.storeName}</h1>
+                  <p className="mt-3 max-w-md text-ink-700">{settings.tagline}</p>
+                  <p className="mt-3 max-w-md text-ink-700">
                     Batch berikutnya sedang disiapkan. Pantau Instagram atau WhatsApp kami untuk jadwalnya.
                   </p>
                 </>
               )}
             </div>
-            <HeroArt className="relative -mb-1 w-full md:[mask-image:linear-gradient(to_right,transparent,black_22%)] [&_svg]:block [&_svg]:h-auto [&_svg]:w-full" />
+            <div className="relative hidden h-full min-h-72 items-end justify-center bg-peach-200 md:flex">
+              <Domu pose="cheering" className="relative z-10 mb-0 w-52" />
+              <Domu pose="idle" className="absolute bottom-0 left-6 w-24 opacity-90" />
+              <Domu pose="proud" className="absolute bottom-0 right-6 w-24 opacity-90" />
+            </div>
           </div>
         </div>
       </section>
@@ -74,7 +82,7 @@ export default async function HomePage({ searchParams }: PageProps<"/">) {
         <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
           <div>
             <h2 className="text-[1.75rem] font-semibold leading-tight">{batches.length > 1 ? "Barang yang bisa di-PO" : "Barang di batch ini"}</h2>
-            <p className="mt-1 font-semibold text-ink-500">
+            <p className="mt-1 text-ink-500">
               Kuota terbatas. Kuota terkunci untukmu begitu pesanan dibuat.
             </p>
           </div>
@@ -86,8 +94,8 @@ export default async function HomePage({ searchParams }: PageProps<"/">) {
               href="/#katalog"
               scroll={false}
               className={cx(
-                "flex-none rounded-xl border-2 px-4 py-2 font-display font-semibold",
-                !kategori ? "border-ink-900 bg-orange-500 text-cream-50" : "border-transparent bg-khaki-300",
+                "flex-none rounded-full border px-4 py-2 text-sm font-semibold",
+                !kategori ? "border-nav bg-nav text-cream-50" : "border-line bg-cream-50 text-ink-700",
               )}
             >
               Semua
@@ -98,8 +106,8 @@ export default async function HomePage({ searchParams }: PageProps<"/">) {
                 href={`/?kategori=${encodeURIComponent(c)}#katalog`}
                 scroll={false}
                 className={cx(
-                  "flex-none rounded-xl border-2 px-4 py-2 font-display font-semibold",
-                  kategori === c ? "border-ink-900 bg-orange-500 text-cream-50" : "border-transparent bg-khaki-300",
+                  "flex-none rounded-full border px-4 py-2 text-sm font-semibold",
+                  kategori === c ? "border-nav bg-nav text-cream-50" : "border-line bg-cream-50 text-ink-700",
                 )}
               >
                 {c}
@@ -121,7 +129,7 @@ export default async function HomePage({ searchParams }: PageProps<"/">) {
                   {batches.length > 1 ? (
                     <div className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-1">
                       <h3 className="text-xl font-semibold">{b.name}</h3>
-                      <span className={cx("chip", b.phase === "open" ? "bg-orange-400" : "bg-khaki-300")}>
+                      <span className={cx("chip", b.phase === "open" ? "bg-orange-400 text-rust-600" : "bg-cream-200 text-ink-700")}>
                         {b.phase === "open" ? `Tutup ${formatDate(b.closeAt, { year: undefined })}` : `Buka ${formatDate(b.openAt, { year: undefined })}`}
                       </span>
                     </div>
@@ -141,9 +149,9 @@ export default async function HomePage({ searchParams }: PageProps<"/">) {
 
       {/* How it works + calendar */}
       <section id="cara-pesan" className="mx-auto grid max-w-6xl scroll-mt-20 gap-6 px-4 pt-16 sm:px-6 md:grid-cols-2">
-        <div className="relative overflow-hidden rounded-[2rem] border-2 border-ink-900 bg-cream-200 p-6 shadow-[0_4px_0_0_#4a2c1a] sm:p-8">
+        <div className="relative overflow-hidden rounded-[1.875rem] bg-cream-50 p-6 shadow-soft sm:p-8">
           <h2 className="text-[1.75rem] font-semibold">Cara pre-order</h2>
-          <p className="mt-1 font-semibold text-ink-500">Empat langkah, tanpa perlu bikin akun.</p>
+          <p className="mt-1 text-ink-500">Empat langkah, tanpa perlu bikin akun.</p>
           <ol className="mt-6 space-y-4">
             {[
               ["Pilih barang & checkout", "Isi nama, nomor WA, dan alamat kirim."],
@@ -161,7 +169,7 @@ export default async function HomePage({ searchParams }: PageProps<"/">) {
             ))}
           </ol>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/illustrations/cat-wave.svg" alt="" className="-mb-8 ml-auto mt-2 w-64 sm:-mb-10" />
+          <img src="/domu/camera.svg" alt="" className="-mb-8 ml-auto mt-2 w-28 sm:-mb-10" />
         </div>
 
         {featured ? (

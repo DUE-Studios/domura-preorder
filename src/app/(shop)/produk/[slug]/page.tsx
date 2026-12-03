@@ -5,7 +5,6 @@ import { ArrowLeft } from "lucide-react";
 import { getProductBySlug, variantLeft } from "@/lib/catalog";
 import { formatDate } from "@/lib/format";
 import { PHASE_LABEL } from "@/lib/batches";
-import { Doodle } from "@/components/ui";
 import { ProductGallery } from "./gallery";
 import { BuyBox } from "./buy-box";
 
@@ -28,7 +27,6 @@ export default async function ProductPage({ params }: PageProps<"/produk/[slug]"
 
   return (
     <div className="relative mx-auto max-w-6xl px-4 pb-28 pt-4 sm:px-6 sm:pt-8 md:pb-12">
-      <Doodle name="flower" className="absolute right-4 top-2 hidden w-16 md:block" />
       <Link href="/#katalog" className="btn btn-ghost -ml-3 mb-3">
         <ArrowLeft size={18} strokeWidth={2.6} /> Katalog
       </Link>

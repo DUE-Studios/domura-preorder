@@ -60,7 +60,7 @@ export function StoreForm({ initial }: { initial: StoreSettings }) {
           {area("shippedTemplate", "Admin → pembeli: resi", 8)}
         </div>
       </section>
-      <div className="sticky bottom-3 z-10 flex flex-wrap items-center gap-3 rounded-2xl border-2 border-ink-900 bg-cream-50 p-3 shadow-[0_3px_0_0_#4a2c1a]">
+      <div className="sticky bottom-3 z-10 flex flex-wrap items-center gap-3 rounded-2xl border border-line bg-cream-50 p-3 shadow-soft">
         <PendingButton pending={pending} pendingText="Menyimpan…">Simpan pengaturan</PendingButton>
         <Status state={state} />
       </div>

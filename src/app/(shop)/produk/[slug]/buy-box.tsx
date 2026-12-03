@@ -50,7 +50,7 @@ export function BuyBox({ variants, phase, limit }: { variants: V[]; phase: Batch
                 aria-pressed={x.id === selected}
                 className={cx(
                   "min-h-11 rounded-xl border-2 px-4 font-display font-semibold transition disabled:cursor-not-allowed disabled:line-through disabled:opacity-50",
-                  x.id === selected ? "border-ink-900 bg-orange-400" : "border-line bg-cream-50 hover:border-ink-300",
+                  x.id === selected ? "border-line bg-orange-400" : "border-line bg-cream-50 hover:border-ink-300",
                 )}
               >
                 {x.name}
@@ -68,7 +68,7 @@ export function BuyBox({ variants, phase, limit }: { variants: V[]; phase: Batch
         {limit ? <span>Maks. {limit} per pembeli</span> : null}
       </div>
 
-      <div className="fixed inset-x-0 bottom-0 z-20 border-t-2 border-ink-900 bg-cream-50/95 p-3 backdrop-blur md:static md:mt-6 md:border-0 md:bg-transparent md:p-0">
+      <div className="fixed inset-x-0 bottom-0 z-20 border-t-2 border-line bg-cream-50/95 p-3 backdrop-blur md:static md:mt-6 md:border-0 md:bg-transparent md:p-0">
         <div className="mx-auto flex max-w-6xl items-center gap-3">
           {canBuy ? <QtyStepper value={qty} onChange={(n) => setQty(Math.max(1, Math.min(max, n)))} max={max} /> : null}
           <button

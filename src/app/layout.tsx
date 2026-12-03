@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import "@fontsource-variable/nunito";
-import "@fontsource-variable/fredoka";
+import "@fontsource-variable/zalando-sans";
 import "./globals.css";
 import { getSettings } from "@/lib/settings";
 
@@ -16,7 +15,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export const viewport: Viewport = {
-  themeColor: "#fff6e5",
+  themeColor: "#ebe4da",
   width: "device-width",
   initialScale: 1,
 };

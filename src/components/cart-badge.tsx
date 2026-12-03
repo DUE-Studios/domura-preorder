@@ -9,12 +9,12 @@ export function CartBadge() {
   return (
     <Link
       href="/keranjang"
-      className="relative grid h-11 w-11 place-items-center rounded-full border-2 border-ink-900 bg-orange-400 shadow-[0_2px_0_0_#4a2c1a] transition active:translate-y-0.5 active:shadow-none"
+      className="relative grid h-11 w-11 place-items-center rounded-full bg-cream-50 text-ink-900 shadow-soft transition hover:bg-cream-200 active:scale-95"
       aria-label={count ? `Keranjang, ${count} barang` : "Keranjang"}
     >
-      <ShoppingBag size={20} strokeWidth={2.4} />
+      <ShoppingBag size={20} strokeWidth={1.75} />
       {count > 0 ? (
-        <span className="absolute -right-1.5 -top-1.5 grid min-w-5 place-items-center rounded-full border-2 border-ink-900 bg-cream-50 px-1 text-[0.7rem] font-extrabold leading-4">
+        <span className="absolute -right-1.5 -top-1.5 grid min-w-5 place-items-center rounded-full bg-orange-500 px-1 text-[0.7rem] font-semibold leading-5 text-white">
           {count > 99 ? "99+" : count}
         </span>
       ) : null}

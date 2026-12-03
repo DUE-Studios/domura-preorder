@@ -62,7 +62,7 @@ export default async function AdminHome({ searchParams }: PageProps<"/admin">) {
           <Link
             key={s}
             href={`/admin/pesanan?status=${s}`}
-            className={`rounded-2xl border-2 p-4 transition hover:-translate-y-0.5 ${i === 0 ? "border-ink-900 bg-orange-400 shadow-[0_3px_0_0_#4a2c1a]" : "border-line bg-cream-50"}`}
+            className={`rounded-2xl border-2 p-4 transition hover:-translate-y-0.5 ${i === 0 ? "border-line bg-orange-400 shadow-soft" : "border-line bg-cream-50"}`}
           >
             <p className="text-sm font-bold">{STATUS_LABEL[s]}</p>
             <p className="mt-1 font-display text-3xl font-semibold tabular-nums">{byStatus.get(s) ?? 0}</p>

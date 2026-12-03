@@ -75,7 +75,7 @@ export default async function OrdersPage({ searchParams }: PageProps<"/admin/pes
             href={`/admin/pesanan${qs({ status: t, page: null })}`}
             className={cx(
               "flex-none rounded-xl border-2 px-3.5 py-1.5 text-sm font-bold",
-              status === t ? "border-ink-900 bg-orange-400" : "border-transparent bg-cream-200 hover:bg-khaki-200",
+              status === t ? "border-line bg-orange-400" : "border-transparent bg-cream-200 hover:bg-khaki-200",
             )}
           >
             {t ? STATUS_LABEL[t] : "Semua"}

@@ -52,7 +52,7 @@ export function CartView() {
               {group.map((l) => (
                 <li key={l.variantId} className="flex gap-4 p-4 sm:p-5">
                   <Link href={`/produk/${l.slug}`} className="flex-none">
-                    <ProductImage src={l.image} alt={l.productName} sizes="96px" className="h-20 w-20 rounded-2xl border-2 border-ink-900 bg-peach-200 sm:h-24 sm:w-24" />
+                    <ProductImage src={l.image} alt={l.productName} sizes="96px" className="h-20 w-20 rounded-2xl border border-line bg-peach-200 sm:h-24 sm:w-24" />
                   </Link>
                   <div className="min-w-0 flex-1">
                     <div className="flex items-start justify-between gap-2">

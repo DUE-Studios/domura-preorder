@@ -45,14 +45,14 @@ export function PaymentPanel({
                 key={b.id}
                 className={cx(
                   "flex flex-wrap items-center gap-3 rounded-2xl border-2 p-3.5 transition",
-                  bankId === b.id ? "border-ink-900 bg-cream-200" : "border-line bg-cream-50",
+                  bankId === b.id ? "border-line bg-cream-200" : "border-line bg-cream-50",
                 )}
               >
                 <label className="flex min-w-0 flex-1 cursor-pointer items-center gap-3">
                   <input
                     type="radio"
                     name="bank"
-                    className="h-5 w-5 accent-[#e58b3a]"
+                    className="h-5 w-5 accent-[#d84b33]"
                     checked={bankId === b.id}
                     onChange={() => setBankId(b.id)}
                   />

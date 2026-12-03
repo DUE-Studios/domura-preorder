@@ -10,7 +10,7 @@ export function ProductGallery({ images, name }: { images: string[]; name: strin
 
   return (
     <div>
-      <div className="overflow-hidden rounded-[2rem] border-2 border-ink-900 bg-peach-200 shadow-[0_5px_0_0_#4a2c1a]">
+      <div className="overflow-hidden rounded-[2rem] border border-line bg-peach-200 shadow-soft">
         <div
           ref={scroller}
           className="hide-scrollbar flex snap-x snap-mandatory overflow-x-auto"

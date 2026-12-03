@@ -8,12 +8,13 @@ export function cx(...c: (string | false | null | undefined)[]) {
   return c.filter(Boolean).join(" ");
 }
 
+// Sunrise status tokens: warning / info / success / neutral / danger (soft fill + strong text).
 const TONE_CLASS = {
-  wait: "bg-sand-300 text-ink-900",
-  info: "bg-khaki-300 text-ink-900",
-  good: "bg-[#cfe0a8] text-[#3f5420]",
-  muted: "bg-cream-200 text-ink-500",
-  bad: "bg-[#f6c4b3] text-berry-600",
+  wait: "bg-[#f6e6c8] text-[#875a12]",
+  info: "bg-[#dce9ed] text-[#356577]",
+  good: "bg-[#e3ecdc] text-[#3f6a39]",
+  muted: "bg-[#f2e3d3] text-ink-700",
+  bad: "bg-[#f7dad4] text-berry-600",
 } as const;
 
 export function StatusPill({ status, className }: { status: OrderStatus; className?: string }) {
@@ -71,8 +72,8 @@ export function EmptyState({
   return (
     <div className="card overflow-hidden text-center">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/illustrations/cat-wave.svg" alt="" className="mx-auto w-full max-w-sm" />
-      <div className="px-6 pb-8 -mt-2">
+      <img src="/domu/sleepy.svg" alt="" className="mx-auto mt-8 w-28" />
+      <div className="px-6 pb-8 pt-4">
         <h2 className="text-xl font-semibold">{title}</h2>
         {children ? <div className="mt-2 text-ink-500">{children}</div> : null}
         {action ? <div className="mt-5 flex justify-center">{action}</div> : null}
@@ -91,13 +92,13 @@ export function Notice({
   className?: string;
 }) {
   const styles = {
-    info: "bg-khaki-200 border-khaki-300",
-    warn: "bg-peach-200 border-sand-300",
-    bad: "bg-[#fbd9cc] border-[#efb39c] text-berry-600",
-    good: "bg-[#e3edc8] border-[#c6d79c] text-[#3f5420]",
+    info: "bg-[#dce9ed] border-transparent text-[#356577]",
+    warn: "bg-[#f6e6c8] border-transparent text-[#875a12]",
+    bad: "bg-[#f7dad4] border-transparent text-berry-600",
+    good: "bg-[#e3ecdc] border-transparent text-[#3f6a39]",
   }[tone];
   return (
-    <div className={cx("rounded-2xl border-2 px-4 py-3 text-sm font-semibold", styles, className)}>
+    <div className={cx("rounded-2xl border px-4 py-3 text-sm font-medium", styles, className)}>
       {children}
     </div>
   );
@@ -112,7 +113,20 @@ export function SectionTitle({ children, aside }: { children: ReactNode; aside?:
   );
 }
 
-export function Doodle({ name, className }: { name: "cloud" | "sparkle" | "flower"; className?: string }) {
+type Pose = "waving" | "idle" | "cheering" | "thinking" | "sleepy" | "camera" | "proud" | "serious" | "cleaning-brush";
+
+/** Domu the quokka, from the DUE Studio Sunrise illustration set. */
+export function Domu({ pose = "idle", className, alt = "" }: { pose?: Pose; className?: string; alt?: string }) {
   // eslint-disable-next-line @next/next/no-img-element
-  return <img src={`/illustrations/doodle-${name}.svg`} alt="" aria-hidden className={cx("pointer-events-none select-none", className)} />;
+  return <img src={`/domu/${pose}.svg`} alt={alt} aria-hidden={alt ? undefined : true} className={cx("pointer-events-none select-none", className)} />;
+}
+
+/** Domu with a speech bubble, as on the app's home header. */
+export function DomuSays({ pose = "waving", children, className }: { pose?: Pose; children: ReactNode; className?: string }) {
+  return (
+    <div className={cx("flex items-end gap-1", className)}>
+      <Domu pose={pose} className="w-24 flex-none sm:w-28" />
+      <p className="bubble mb-10 max-w-64 text-[0.95rem] text-ink-900">{children}</p>
+    </div>
+  );
 }
